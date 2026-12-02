@@ -52,23 +52,15 @@ The full project is planned in 6 weekly sprints (Scrum). This repository is the 
 | **5** | **Chat endpoint & history** | ✅ Yes |
 | **6** | **UI, resilience, documentation** | ✅ Yes |
 
-## Current status: Sprint 0
+## Current status: Sprint 4 of 6
 
-**Goal:** have an identical development environment running on both development machines, ready to receive code.
+Sprints 0 to 3 are done. This API persists uploaded documents and publishes processing jobs to RabbitMQ; the Python service consumes them, extracts the PDF text, chunks it and indexes the vectors in ChromaDB.
 
-- [x] Repository created (Spring Boot 4.1.1, Java 17, Maven) and set to private
-- [ ] Connected to the shared `rag-assistant-infra` environment
-- [ ] `.env.example` documented
+**Done.** Sprint 0: shared environment (PostgreSQL and RabbitMQ via rag-assistant-infra). Sprint 1: Document entity, Flyway migration, POST /api/documents with file type and size validation, metadata persisted in PostgreSQL. Sprint 2: durable, publisher-confirmed messages to documents.exchange.
 
-## Coming up next — Sprint 1
+**In progress, Sprint 4.** Receiving the document-indexed callback from the AI service and updating the document status.
 
-**Goal:** the user can upload a PDF through the API and the system records it reliably.
-
-- [x] `Document` entity (id, name, status, upload date, owner)
-- [x] Flyway initial migration
-- [x] `POST /api/documents` endpoint receiving a `MultipartFile`
-- [x] File saved to local disk (or temp folder) + metadata saved to PostgreSQL
-- [x] File type/size validation
+**Next.** Sprint 5: chat endpoint and conversation history. Sprint 6: Dead Letter Queue, Swagger and architecture documentation.
 
 ## Why this architecture
 
